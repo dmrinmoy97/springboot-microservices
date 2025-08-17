@@ -1,0 +1,12 @@
+package net.javaguides.employeeservice.service;
+
+import net.javaguides.employeeservice.dto.DepartmentDto;
+import org.springframework.cloud.openfeign.FeignClient;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+
+@FeignClient("DEPARTMENT-SERVICE")
+public interface ApiClient {
+    @GetMapping("api/departments/{department-code}")
+    public DepartmentDto getByDepartmentCode(@PathVariable("department-code") String departmentCode);
+}
